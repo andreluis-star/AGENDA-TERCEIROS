@@ -16,20 +16,27 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
   button{font-family:inherit;cursor:pointer}
-  /* HEADER */
-  header{background:var(--navy);color:#fff;padding:12px 22px;display:flex;align-items:center;gap:16px;box-shadow:0 2px 12px rgba(0,0,0,.15);position:sticky;top:0;z-index:50;flex-wrap:wrap}
+  header{background:var(--navy);color:#fff;padding:12px 22px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 12px rgba(0,0,0,.15);position:sticky;top:0;z-index:50;flex-wrap:wrap}
   header img{height:44px;background:#fff;padding:5px 10px;border-radius:8px}
   header .titles h1{font-size:17px;font-weight:700;letter-spacing:.3px}
   header .titles p{font-size:12px;color:#a9b6cf}
   header .spacer{flex:1}
   .op-bar{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);padding:6px 8px 6px 12px;border-radius:10px}
   .op-bar .lbl{font-size:11px;color:#a9b6cf;text-transform:uppercase;letter-spacing:.4px;font-weight:600}
-  .op-bar select{background:#fff;border:none;border-radius:7px;padding:7px 9px;font-size:13px;font-weight:600;color:var(--navy);max-width:180px}
+  .op-bar select{background:#fff;border:none;border-radius:7px;padding:7px 9px;font-size:13px;font-weight:600;color:var(--navy);max-width:170px}
   .op-bar button{background:var(--orange);border:none;color:#fff;border-radius:7px;padding:7px 11px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:5px}
   .op-bar button:hover{background:var(--orange-2)}
+  .cloud{display:flex;align-items:center;gap:6px}
+  .cloud .badge{font-size:11px;font-weight:700;padding:5px 10px;border-radius:20px;display:flex;align-items:center;gap:5px}
+  .cloud .badge.on{background:rgba(31,157,85,.2);color:#8ff0bb}
+  .cloud .badge.off{background:rgba(245,158,11,.18);color:#ffd98a}
+  .cloud .badge.err{background:rgba(229,72,77,.2);color:#ff9ea1}
+  .cloud .sync{background:rgba(255,255,255,.12);border:none;color:#fff;width:32px;height:32px;border-radius:8px;font-size:16px}
+  .cloud .sync:hover{background:rgba(255,255,255,.25)}
+  .cloud .sync.spin{animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
   .stat{text-align:right;font-size:11px;color:#a9b6cf}
   .stat b{display:block;font-size:20px;color:var(--orange-2);font-weight:700}
-  /* LAYOUT */
   .wrap{display:flex;gap:18px;padding:18px 22px;align-items:flex-start;max-width:1520px;margin:0 auto}
   .sidebar{width:295px;flex-shrink:0;position:sticky;top:88px}
   .main{flex:1;min-width:0}
@@ -37,7 +44,6 @@
   .panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--navy);padding:13px 16px 8px;font-weight:700;display:flex;align-items:center;gap:8px}
   .panel h3 .ic{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
   .panel .body{padding:6px 16px 16px}
-  /* SEARCH */
   .searchbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
   .searchbar input{flex:1;min-width:220px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;box-shadow:var(--shadow)}
   .searchbar input:focus{outline:none;border-color:var(--orange)}
@@ -46,7 +52,6 @@
   .btn-nav{background:var(--navy);color:#fff}.btn-nav:hover{background:var(--navy-3)}
   .btn-ghost{background:#eef1f7;color:var(--navy)}.btn-ghost:hover{background:#e0e6f0}
   .btn-green{background:var(--green);color:#fff}.btn-green:hover{background:#178a49}
-  /* FILTER TREE */
   .vtype-group{margin-bottom:4px}
   .vtype-group>.g-head{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding:8px 4px 4px}
   .vtype{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;transition:.12s}
@@ -55,7 +60,6 @@
   .vtype .cnt{margin-left:auto;font-size:11px;background:#eef1f7;color:var(--muted);padding:1px 7px;border-radius:20px}
   .vtype.active .cnt{background:var(--orange);color:#fff}
   .vtype .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
-  /* ALPHABET */
   .alpha{display:flex;flex-wrap:wrap;gap:4px}
   .alpha button{width:29px;height:29px;border:1px solid var(--line);background:#fff;border-radius:7px;font-weight:700;font-size:13px}
   .alpha button:hover{border-color:var(--orange)}
@@ -64,13 +68,11 @@
   select.filt{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff;margin-top:4px}
   select.filt:focus{outline:none;border-color:var(--orange)}
   label.fl{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
-  /* CHIPS */
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
   .chip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 10px 5px 12px;font-size:12px;display:flex;align-items:center;gap:6px;box-shadow:var(--shadow)}
   .chip b{color:var(--navy)}
   .chip button{border:none;background:#e6ebf3;width:17px;height:17px;border-radius:50%;color:var(--muted);font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center}
   .chip button:hover{background:var(--orange);color:#fff}
-  /* CONTACT CARDS */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:14px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:9px;transition:.15s}
   .card:hover{box-shadow:0 6px 18px rgba(22,35,63,.14);transform:translateY(-1px)}
@@ -92,15 +94,13 @@
   .card .actions button.wa{background:#e7f9ee;color:#0f7a3d}
   .card .actions button.wa:hover{background:#25d366;color:#fff}
   .card .actions button.del:hover{background:#e5484d}
-  /* EMPTY */
   .empty{text-align:center;padding:70px 20px;color:var(--muted)}
   .empty svg{opacity:.35;margin-bottom:14px}
   .empty h4{font-size:16px;color:var(--navy);margin-bottom:6px}
-  /* MODAL */
   .overlay{position:fixed;inset:0;background:rgba(22,35,63,.55);display:none;align-items:flex-start;justify-content:center;z-index:100;padding:34px 16px;overflow:auto}
   .overlay.show{display:flex}
   .modal{background:#fff;border-radius:14px;width:100%;max-width:600px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-  .modal.wide{max-width:720px}
+  .modal.wide{max-width:740px}
   .m-head{background:var(--navy);color:#fff;padding:15px 20px;border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:space-between}
   .m-head h3{font-size:16px}
   .m-head button.x{background:rgba(255,255,255,.15);border:none;color:#fff;width:30px;height:30px;border-radius:8px;font-size:18px}
@@ -113,7 +113,6 @@
   .fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--orange)}
   .fg textarea{resize:vertical;min-height:70px}
   .m-foot{display:flex;gap:10px;justify-content:flex-end;padding:0 20px 20px}
-  /* IMPORT */
   .dropzone{border:2px dashed var(--navy-3);border-radius:12px;padding:32px 20px;text-align:center;background:#f7f9fc;transition:.15s;cursor:pointer}
   .dropzone.drag{background:#eef3ff;border-color:var(--orange)}
   .dropzone svg{color:var(--navy-3);margin-bottom:10px}
@@ -127,10 +126,16 @@
   .preview-table th{background:var(--navy);color:#fff;padding:7px 9px;text-align:left;font-weight:600;position:sticky;top:0}
   .preview-table td{padding:6px 9px;border-bottom:1px solid var(--line)}
   .preview-wrap{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:12px}
-  /* SETTINGS / MENSAGENS */
   .sec-title{font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.4px;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+  .cloud-box{background:#f7f9fc;border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:20px}
+  .cloud-box .st{font-size:12px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .cloud-box .dotst{width:10px;height:10px;border-radius:50%}
+  .cloud-box input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-family:monospace;margin-bottom:8px}
+  .cloud-box .row2{display:flex;gap:8px;flex-wrap:wrap}
+  .cloud-box .row2 button{flex:1;min-width:120px;padding:9px;border-radius:8px;font-size:13px;font-weight:600;border:none}
+  .cloud-box small{display:block;margin-top:9px;color:var(--muted);font-size:11px;line-height:1.5}
   .op-list,.msg-list{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
-  .op-item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+  .op-item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;flex-wrap:wrap}
   .op-item .av{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
   .op-item .nm{font-weight:600;flex:1}
   .op-item.act{border-color:var(--orange);background:#fff7f3}
@@ -138,7 +143,7 @@
   .op-item .mini:hover{background:var(--navy);color:#fff}
   .op-item .mini.dl:hover{background:#e5484d}
   .msg-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-  .msg-card .mh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .msg-card .mh{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
   .msg-card .mt{font-weight:700;color:var(--navy);flex:1}
   .msg-card .tags{display:flex;gap:5px;flex-wrap:wrap}
   .msg-card .tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;color:#fff}
@@ -150,15 +155,14 @@
   .ph-hint{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
   .ph-hint code{background:#eef1f7;padding:1px 5px;border-radius:4px;color:var(--navy);cursor:pointer;font-size:11px}
   .ph-hint code:hover{background:var(--orange);color:#fff}
-  /* WA PICKER */
   .wa-msg{border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:.12s;margin-bottom:9px}
   .wa-msg:hover{border-color:#25d366;background:#f2fdf6}
-  .wa-msg .wh{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+  .wa-msg .wh{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
   .wa-msg .wt{font-weight:700;color:var(--navy);flex:1}
   .wa-msg .wp{font-size:12.5px;color:var(--muted);white-space:pre-wrap;line-height:1.45}
   .wa-msg .match{font-size:9.5px;font-weight:700;background:var(--green);color:#fff;padding:2px 7px;border-radius:20px}
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:13px 22px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:200;font-size:14px;display:none;align-items:center;gap:9px}
-  .toast.show{display:flex}.toast.ok{background:var(--green)}
+  .toast.show{display:flex}.toast.ok{background:var(--green)}.toast.err{background:#e5484d}
   @media(max-width:900px){.wrap{flex-direction:column}.sidebar{width:100%;position:static}.form-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -170,6 +174,10 @@
     <p>Contatos integrados de todos os envolvidos com busca de fretes</p>
   </div>
   <div class="spacer"></div>
+  <div class="cloud">
+    <span class="badge off" id="cloudBadge">◐ Local</span>
+    <button class="sync" id="syncBtn" title="Sincronizar" onclick="syncPull(true)">⟳</button>
+  </div>
   <div class="op-bar">
     <span class="lbl">Operador</span>
     <select id="opSelect"></select>
@@ -262,16 +270,29 @@
   </div>
 </div></div>
 
-<!-- CONFIGURAÇÕES: OPERADORES + MENSAGENS -->
+<!-- CONFIGURAÇÕES -->
 <div class="overlay" id="settingsOverlay"><div class="modal wide">
-  <div class="m-head"><h3>⚙ Operadores e Mensagens</h3><button class="x" onclick="closeSettings()">&times;</button></div>
+  <div class="m-head"><h3>⚙ Configurações</h3><button class="x" onclick="closeSettings()">&times;</button></div>
   <div class="m-body">
+    <div class="sec-title">☁️ Base compartilhada (Google Sheets)</div>
+    <div class="cloud-box">
+      <div class="st"><span class="dotst" id="cfgDot" style="background:#f59e0b"></span><span id="cfgStatus">Modo local — dados só neste navegador</span></div>
+      <input id="cfgUrl" type="text" placeholder="Cole aqui a URL do App da Web (termina em /exec)">
+      <div class="row2">
+        <button class="btn-green" onclick="testConn()">Testar conexão</button>
+        <button class="btn-nav" onclick="saveConn()">Conectar / Salvar</button>
+        <button class="btn-ghost" onclick="disconnect()">Desconectar</button>
+      </div>
+      <small>Cole a URL gerada ao publicar o script da planilha como <b>App da Web</b> (veja o arquivo "COMO CONECTAR.txt"). Depois de conectar, todos que usarem a mesma URL veem a mesma base.</small>
+    </div>
+
     <div class="sec-title">👤 Operadores da captação</div>
     <div class="op-list" id="opManageList"></div>
     <div style="display:flex;gap:8px;margin-bottom:20px">
       <input id="newOpName" class="filt" style="margin:0" type="text" placeholder="Nome do novo operador">
       <button class="btn btn-nav" style="padding:9px 16px" onclick="addOperator()">Adicionar</button>
     </div>
+
     <div class="sec-title">💬 Mensagens de <span id="msgOpName" style="color:var(--orange)"></span></div>
     <div class="msg-list" id="msgList"></div>
     <button class="btn btn-green" style="width:100%;justify-content:center" onclick="openMsgForm(null)">+ Nova mensagem padrão</button>
@@ -311,39 +332,25 @@ const VEHICLE_GROUPS = [
   { group:"Pesados e Pesadíssimos", color:"#f05a28", types:["Pesado (Toco / 4x2)","Pesado (Truck / 6x2)","Extra-Pesado (Bitruck / 8x2)"] },
   { group:"Combinações (Articulados)", color:"#8b5cf6", types:["Carreta (Cavalo + Semirreboque)","Bitrem","Rodotrem"] }
 ];
-const TYPE_COLOR = {};
-VEHICLE_GROUPS.forEach(g=>g.types.forEach(t=>TYPE_COLOR[t]=g.color));
-const ALL_TYPES=Object.keys(TYPE_COLOR);
-const SEGMENTS=[
-  {nome:"Transportadora", color:"#f05a28"},
-  {nome:"Motorista Autônomo", color:"#3b82f6"},
-  {nome:"Agenciador", color:"#8b5cf6"},
-  {nome:"Embarcador", color:"#0ea5e9"},
-  {nome:"Interno PortoEx", color:"#16233f"}
-];
+const TYPE_COLOR={}; VEHICLE_GROUPS.forEach(g=>g.types.forEach(t=>TYPE_COLOR[t]=g.color));
+const SEGMENTS=[{nome:"Transportadora",color:"#f05a28"},{nome:"Motorista Autônomo",color:"#3b82f6"},{nome:"Agenciador",color:"#8b5cf6"},{nome:"Embarcador",color:"#0ea5e9"},{nome:"Interno PortoEx",color:"#16233f"}];
 const SEG_COLOR={}; SEGMENTS.forEach(s=>SEG_COLOR[s.nome]=s.color);
 const OPERACOES=["Cotação de frete","Confirmação de carga","Follow-up","Cobrança de documento","Prospecção","Aviso / Comunicado","Outro"];
 const OPERACAO_COLOR={"Cotação de frete":"#f05a28","Confirmação de carga":"#1f9d55","Follow-up":"#3b82f6","Cobrança de documento":"#f59e0b","Prospecção":"#8b5cf6","Aviso / Comunicado":"#0ea5e9","Outro":"#6b7688"};
 const LETTER_COLORS=["#16233f","#f05a28","#3b82f6","#8b5cf6","#0ea5e9","#14b8a6","#ec4899","#f59e0b","#1f9d55"];
 const UFS=["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
-
-const K_CONTACTS="portoex_agenda_conjunta_v1";
-const K_OPS="portoex_operadores_v1";
-const K_MSGS="portoex_mensagens_v1";
-const K_ACTIVE="portoex_operador_ativo_v1";
+const K_CONTACTS="portoex_agenda_conjunta_v1", K_OPS="portoex_operadores_v1", K_MSGS="portoex_mensagens_v1", K_ACTIVE="portoex_operador_ativo_v1", K_URL="portoex_sheet_url_v1";
 
 /* ============ ESTADO ============ */
-let contacts=loadJSON(K_CONTACTS,[]);
-let operators=loadJSON(K_OPS,[]);
-let messages=loadJSON(K_MSGS,[]);
+let contacts=loadJSON(K_CONTACTS,[]), operators=loadJSON(K_OPS,[]), messages=loadJSON(K_MSGS,[]);
 let activeOp=localStorage.getItem(K_ACTIVE)||"";
+let sheetUrl=localStorage.getItem(K_URL)||"";
+let CLOUD=!!sheetUrl, busy=false;
 let filter={letter:"",seg:"",type:"",company:"",uf:"",q:""};
 let editingId=null, editingMsgId=null;
 
 function loadJSON(k,def){ try{ return JSON.parse(localStorage.getItem(k))||def }catch(e){ return def } }
-function saveC(){ localStorage.setItem(K_CONTACTS,JSON.stringify(contacts)); }
-function saveOps(){ localStorage.setItem(K_OPS,JSON.stringify(operators)); }
-function saveMsgs(){ localStorage.setItem(K_MSGS,JSON.stringify(messages)); }
+function persistLocal(){ localStorage.setItem(K_CONTACTS,JSON.stringify(contacts)); localStorage.setItem(K_OPS,JSON.stringify(operators)); localStorage.setItem(K_MSGS,JSON.stringify(messages)); }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 
 /* ============ HELPERS ============ */
@@ -353,35 +360,81 @@ function normalize(s){ return (s||"").toString().normalize("NFD").replace(/[̀-�
 function digits(s){ return (s||"").replace(/\D/g,""); }
 function waNumber(t){ let d=digits(t); if(!d) return ""; if(d.length<=11) d="55"+d; return d; }
 function fmtPhone(t){ const d=digits(t); if(d.length===11) return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7); if(d.length===10) return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6); return t||""; }
-function esc(s){ return (s||"").toString().replace(/[&<>"]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m];}); }
+function esc(s){ return (s||"").toString().replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
+function guessType(raw){ const s=normalize(raw); if(!s) return ""; const map=[["rodotrem","Rodotrem"],["bitrem","Bitrem"],["carreta","Carreta (Cavalo + Semirreboque)"],["cavalo","Carreta (Cavalo + Semirreboque)"],["semirreboque","Carreta (Cavalo + Semirreboque)"],["bitruck","Extra-Pesado (Bitruck / 8x2)"],["bi-truck","Extra-Pesado (Bitruck / 8x2)"],["8x2","Extra-Pesado (Bitruck / 8x2)"],["truck","Pesado (Truck / 6x2)"],["6x2","Pesado (Truck / 6x2)"],["toco","Pesado (Toco / 4x2)"],["4x2","Pesado (Toco / 4x2)"],["vuc","Semi-Leve (VUC)"],["semi-leve","Semi-Leve (VUC)"],["semi leve","Semi-Leve (VUC)"],["3/4","Leve (3/4)"],["medio","Médio"],["van","Van / Furgão"],["furgao","Van / Furgão"],["utilitario","Utilitário"],["suv","Utilitário"],["caminhonete","Utilitário"],["passeio","Passeio"],["carro","Passeio"]]; for(const p of map){ if(s.includes(p[0])) return p[1]; } return ""; }
+function guessSegment(raw){ const s=normalize(raw); if(!s) return ""; if(/(portoex|porto express|portoexpress)/.test(s)) return "Interno PortoEx"; if(/(agenciad|agencia|agenciam|broker|corretora de frete)/.test(s)) return "Agenciador"; if(/(motorista|autonomo|caminhoneiro|proprietario|frota propria)/.test(s)) return "Motorista Autônomo"; if(/(transportadora|transporte|logistic|logist| log |cargas|carga |express|rodoviari|frete|frota|expresso)/.test(" "+s+" ")) return "Transportadora"; if(/(industria|comercio|distribuidora|fabrica|atacad|embarcador|importadora|exportadora)/.test(s)) return "Embarcador"; return ""; }
 
-function guessType(raw){
-  const s=normalize(raw); if(!s) return "";
-  const map=[["rodotrem","Rodotrem"],["bitrem","Bitrem"],["carreta","Carreta (Cavalo + Semirreboque)"],["cavalo","Carreta (Cavalo + Semirreboque)"],["semirreboque","Carreta (Cavalo + Semirreboque)"],["bitruck","Extra-Pesado (Bitruck / 8x2)"],["bi-truck","Extra-Pesado (Bitruck / 8x2)"],["8x2","Extra-Pesado (Bitruck / 8x2)"],["truck","Pesado (Truck / 6x2)"],["6x2","Pesado (Truck / 6x2)"],["toco","Pesado (Toco / 4x2)"],["4x2","Pesado (Toco / 4x2)"],["vuc","Semi-Leve (VUC)"],["semi-leve","Semi-Leve (VUC)"],["semi leve","Semi-Leve (VUC)"],["3/4","Leve (3/4)"],["medio","Médio"],["van","Van / Furgão"],["furgao","Van / Furgão"],["utilitario","Utilitário"],["suv","Utilitário"],["caminhonete","Utilitário"],["passeio","Passeio"],["carro","Passeio"]];
-  for(const p of map){ if(s.includes(p[0])) return p[1]; } return "";
+/* ============ CAMADA DE NUVEM (Google Sheets) ============ */
+async function api(action,payload){
+  const res=await fetch(sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action},payload))});
+  return await res.json();
 }
-/* classifica segmento por palavras-chave */
-function guessSegment(raw){
-  const s=normalize(raw); if(!s) return "";
-  if(/(portoex|porto express|portoexpress)/.test(s)) return "Interno PortoEx";
-  if(/(agenciad|agencia|agenciam|broker|corretora de frete)/.test(s)) return "Agenciador";
-  if(/(motorista|autonomo|caminhoneiro|proprietario|frota propria)/.test(s)) return "Motorista Autônomo";
-  if(/(transportadora|transporte|logistic|logist| log |cargas|carga |express|rodoviari|frete|frota|expresso|distribuidora de transporte)/.test(" "+s+" ")) return "Transportadora";
-  if(/(industria|comercio|distribuidora|fabrica|atacad|embarcador|importadora|exportadora)/.test(s)) return "Embarcador";
-  return "";
+async function cloudLoad(){
+  const res=await fetch(sheetUrl+"?t="+Date.now(),{method:"GET"});
+  return await res.json();
 }
+function applyData(d){
+  if(d.contacts) contacts=d.contacts.map(fixContact);
+  if(d.operators) operators=d.operators;
+  if(d.messages) messages=d.messages;
+  fixActiveOp(); persistLocal();
+}
+function fixContact(c){ return {id:c.id,nome:c.nome||"",tel:c.tel||"",email:c.email||"",empresa:c.empresa||"",segmento:c.segmento||"",tipo:c.tipo||"",cidade:c.cidade||"",uf:c.uf||"",obs:c.obs||""}; }
+function fixActiveOp(){ if(!activeOp||!operators.find(o=>o.id===activeOp)){ activeOp=operators[0]?operators[0].id:""; localStorage.setItem(K_ACTIVE,activeOp); } }
+function setCloud(state){ // 'on' | 'off' | 'err' | 'loading'
+  const b=document.getElementById("cloudBadge");
+  if(state==="on"){ b.className="badge on"; b.textContent="☁ Nuvem"; }
+  else if(state==="err"){ b.className="badge err"; b.textContent="⚠ Sem conexão"; }
+  else if(state==="loading"){ b.className="badge off"; b.textContent="⟳ Sincronizando"; }
+  else { b.className="badge off"; b.textContent="◐ Local"; }
+}
+async function remoteUpsert(entity,obj){ if(!CLOUD) return; try{ busy=true; const r=await api("upsert",{entity,data:obj}); if(r&&r.ok){ applyData(r.data); setCloud("on"); } else { toast("Erro na base: "+((r&&r.error)||""),"err"); } }catch(e){ setCloud("err"); toast("Sem conexão — salvo localmente","err"); } finally{ busy=false; refresh(); } }
+async function remoteDelete(entity,id){ if(!CLOUD) return; try{ busy=true; const r=await api("delete",{entity,id}); if(r&&r.ok){ applyData(r.data); setCloud("on"); } }catch(e){ setCloud("err"); toast("Sem conexão — removido localmente","err"); } finally{ busy=false; refresh(); } }
+async function remoteBulk(entity,arr){ if(!CLOUD) return null; const r=await api("bulk",{entity,data:arr}); if(r&&r.ok){ applyData(r.data); setCloud("on"); } return r; }
+async function syncPull(manual){
+  if(!CLOUD||busy) { if(manual&&!CLOUD) toast("Conecte a base compartilhada em ⚙ Gerenciar"); return; }
+  const btn=document.getElementById("syncBtn"); btn.classList.add("spin");
+  try{ const d=await cloudLoad(); applyData(d); setCloud("on"); if(manual) toast("Base sincronizada",true); }
+  catch(e){ setCloud("err"); if(manual) toast("Não foi possível sincronizar","err"); }
+  finally{ btn.classList.remove("spin"); refresh(); }
+}
+
+/* config de conexão */
+function openSettingsCloudFields(){
+  document.getElementById("cfgUrl").value=sheetUrl;
+  const dot=document.getElementById("cfgDot"), st=document.getElementById("cfgStatus");
+  if(CLOUD){ dot.style.background="#1f9d55"; st.innerHTML="Conectado à base compartilhada ✓"; }
+  else { dot.style.background="#f59e0b"; st.textContent="Modo local — dados só neste navegador"; }
+}
+async function testConn(){
+  const u=document.getElementById("cfgUrl").value.trim();
+  if(!/\/exec$/.test(u)){ toast("A URL deve terminar em /exec","err"); return; }
+  toast("Testando...");
+  try{ const res=await fetch(u+"?t="+Date.now()); const d=await res.json();
+    if(d&&(d.contacts||d.operators)){ document.getElementById("cfgDot").style.background="#1f9d55"; document.getElementById("cfgStatus").innerHTML="Conexão OK ✓ — clique em Conectar / Salvar"; toast("Conexão bem-sucedida!",true); }
+    else toast("Respondeu, mas formato inesperado","err");
+  }catch(e){ toast("Falha ao conectar. Verifique a URL e a publicação.","err"); document.getElementById("cfgDot").style.background="#e5484d"; }
+}
+async function saveConn(){
+  const u=document.getElementById("cfgUrl").value.trim();
+  if(!/\/exec$/.test(u)){ toast("A URL deve terminar em /exec","err"); return; }
+  sheetUrl=u; localStorage.setItem(K_URL,u); CLOUD=true; setCloud("loading");
+  try{ const d=await cloudLoad(); applyData(d); setCloud("on"); openSettingsCloudFields(); renderOpManage(); renderMsgs(); refresh(); toast("Base conectada! Todos com esta URL verão os mesmos dados.",true); }
+  catch(e){ setCloud("err"); toast("Conectado, mas sem resposta agora. Tente Sincronizar.","err"); }
+}
+function disconnect(){ if(!confirm("Desconectar da base compartilhada e voltar ao modo local?")) return; sheetUrl=""; localStorage.removeItem(K_URL); CLOUD=false; setCloud("off"); openSettingsCloudFields(); toast("Desconectado — modo local"); }
 
 /* ============ OPERADORES ============ */
-function ensureSeed(){
-  if(!operators.length){ const id=uid(); operators=[{id:id,nome:"Operador PortoEx"}]; saveOps(); activeOp=id; localStorage.setItem(K_ACTIVE,activeOp); }
-  if(!activeOp||!operators.find(o=>o.id===activeOp)){ activeOp=operators[0].id; localStorage.setItem(K_ACTIVE,activeOp); }
+function ensureLocalSeed(){
+  if(!operators.length){ const id=uid(); operators=[{id,nome:"Operador PortoEx"}]; activeOp=id; localStorage.setItem(K_ACTIVE,activeOp); }
+  fixActiveOp();
   if(!messages.length && !localStorage.getItem("portoex_msg_seeded")){
     messages=[
-      {id:uid(),operadorId:activeOp,titulo:"Cotação de frete",operacao:"Cotação de frete",veiculo:"",texto:"Olá {nome}, tudo bem? Aqui é {operador}, da PortoEx. Temos uma carga e gostaríamos de cotar frete com você. Seu {veiculo} está disponível? Poderia me passar um valor para a rota?"},
-      {id:uid(),operadorId:activeOp,titulo:"Confirmação de carga",operacao:"Confirmação de carga",veiculo:"",texto:"Olá {nome}! Confirmando o carregamento com a PortoEx. Empresa: {empresa}. Qualquer dúvida, estou à disposição. Att, {operador}."},
+      {id:uid(),operadorId:activeOp,titulo:"Cotação de frete",operacao:"Cotação de frete",veiculo:"",texto:"Olá {nome}, tudo bem? Aqui é {operador}, da PortoEx. Temos uma carga e gostaríamos de cotar frete. Seu {veiculo} está disponível? Pode me passar um valor para a rota?"},
+      {id:uid(),operadorId:activeOp,titulo:"Confirmação de carga",operacao:"Confirmação de carga",veiculo:"",texto:"Olá {nome}! Confirmando o carregamento com a PortoEx. Empresa: {empresa}. Qualquer dúvida estou à disposição. Att, {operador}."},
       {id:uid(),operadorId:activeOp,titulo:"Prospecção nova",operacao:"Prospecção",veiculo:"",texto:"Olá {nome}, sou {operador}, da PortoEx Transportes. Estamos ampliando nossa rede de parceiros em {cidade}/{uf}. Podemos conversar sobre parcerias de frete?"}
     ];
-    saveMsgs(); localStorage.setItem("portoex_msg_seeded","1");
+    localStorage.setItem("portoex_msg_seeded","1");
   }
   if(!contacts.length && !localStorage.getItem("portoex_seeded")){
     contacts=[
@@ -389,52 +442,35 @@ function ensureSeed(){
       {id:uid(),nome:"Maria Santos",tel:"31991234567",email:"",empresa:"MS Fretes",segmento:"Transportadora",tipo:"Pesado (Truck / 6x2)",cidade:"Belo Horizonte",uf:"MG",obs:""},
       {id:uid(),nome:"Carlos Oliveira",tel:"41998887766",email:"carlos@gmail.com",empresa:"",segmento:"Motorista Autônomo",tipo:"Semi-Leve (VUC)",cidade:"Curitiba",uf:"PR",obs:"Entregas urbanas na região"}
     ];
-    saveC(); localStorage.setItem("portoex_seeded","1");
+    localStorage.setItem("portoex_seeded","1");
   }
+  persistLocal();
 }
-function buildOpSelect(){
-  const s=document.getElementById("opSelect");
-  s.innerHTML=operators.map(o=>'<option value="'+o.id+'" '+(o.id===activeOp?"selected":"")+'>'+esc(o.nome)+'</option>').join("");
-}
-document.getElementById("opSelect").addEventListener("change",function(e){ activeOp=e.target.value; localStorage.setItem(K_ACTIVE,activeOp); });
+function buildOpSelect(){ document.getElementById("opSelect").innerHTML=operators.map(o=>'<option value="'+o.id+'" '+(o.id===activeOp?"selected":"")+'>'+esc(o.nome)+'</option>').join(""); }
+document.getElementById("opSelect").addEventListener("change",e=>{ activeOp=e.target.value; localStorage.setItem(K_ACTIVE,activeOp); });
 function opName(id){ const o=operators.find(x=>x.id===id); return o?o.nome:""; }
 
-/* ============ FILTROS (sidebar) ============ */
+/* ============ FILTROS ============ */
 function buildAlpha(){
-  const el=document.getElementById("alpha");
-  const present=new Set(); contacts.forEach(c=>{ const L=(c.nome||"").trim()[0]; if(L) present.add(L.toUpperCase()); });
-  let html=""; let ci=0;
-  "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(L=>{
-    const has=present.has(L);
-    const col=has?LETTER_COLORS[ci++%LETTER_COLORS.length]:"";
-    const style=has?'style="color:'+col+'"':"";
-    html+='<button class="'+(has?"":"empty")+' '+(filter.letter===L?"active":"")+'" '+style+' '+(has?'onclick="setF(\'letter\',\''+L+'\')"':"")+'>'+L+'</button>';
-  });
+  const el=document.getElementById("alpha"); const present=new Set();
+  contacts.forEach(c=>{ const L=(c.nome||"").trim()[0]; if(L) present.add(L.toUpperCase()); });
+  let html="", ci=0;
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(L=>{ const has=present.has(L); const col=has?LETTER_COLORS[ci++%LETTER_COLORS.length]:""; const style=has?'style="color:'+col+'"':"";
+    html+='<button class="'+(has?"":"empty")+' '+(filter.letter===L?"active":"")+'" '+style+' '+(has?'onclick="setF(\'letter\',\''+L+'\')"':"")+'>'+L+'</button>'; });
   el.innerHTML=html;
 }
 function buildSeg(){
-  const el=document.getElementById("segList");
-  const counts={}; contacts.forEach(c=>{ if(c.segmento) counts[c.segmento]=(counts[c.segmento]||0)+1; });
-  const semCat=contacts.filter(c=>!c.segmento).length;
-  let html="";
-  SEGMENTS.forEach(sg=>{
-    html+='<div class="vtype '+(filter.seg===sg.nome?"active":"")+'" onclick="setF(\'seg\',\''+sg.nome.replace(/'/g,"\\'")+'\')">'+
-      '<span class="dot" style="background:'+sg.color+'"></span><span>'+sg.nome+'</span><span class="cnt">'+(counts[sg.nome]||0)+'</span></div>';
-  });
+  const el=document.getElementById("segList"); const counts={}; contacts.forEach(c=>{ if(c.segmento) counts[c.segmento]=(counts[c.segmento]||0)+1; });
+  const semCat=contacts.filter(c=>!c.segmento).length; let html="";
+  SEGMENTS.forEach(sg=>{ html+='<div class="vtype '+(filter.seg===sg.nome?"active":"")+'" onclick="setF(\'seg\',\''+sg.nome.replace(/'/g,"\\'")+'\')"><span class="dot" style="background:'+sg.color+'"></span><span>'+sg.nome+'</span><span class="cnt">'+(counts[sg.nome]||0)+'</span></div>'; });
   if(semCat) html+='<div class="vtype '+(filter.seg==="__none__"?"active":"")+'" onclick="setF(\'seg\',\'__none__\')"><span class="dot" style="background:#c2cad6"></span><span>Sem classificação</span><span class="cnt">'+semCat+'</span></div>';
   el.innerHTML=html;
 }
 function buildVtypes(){
-  const el=document.getElementById("vtypeList");
-  const counts={}; contacts.forEach(c=>{ if(c.tipo) counts[c.tipo]=(counts[c.tipo]||0)+1; });
-  let html="";
-  VEHICLE_GROUPS.forEach(g=>{
-    html+='<div class="vtype-group"><div class="g-head">'+g.group+'</div>';
-    g.types.forEach(t=>{
-      html+='<div class="vtype '+(filter.type===t?"active":"")+'" onclick="setF(\'type\',\''+t.replace(/'/g,"\\'")+'\')"><span class="dot" style="background:'+g.color+'"></span><span>'+t+'</span><span class="cnt">'+(counts[t]||0)+'</span></div>';
-    });
-    html+='</div>';
-  });
+  const el=document.getElementById("vtypeList"); const counts={}; contacts.forEach(c=>{ if(c.tipo) counts[c.tipo]=(counts[c.tipo]||0)+1; });
+  let html=""; VEHICLE_GROUPS.forEach(g=>{ html+='<div class="vtype-group"><div class="g-head">'+g.group+'</div>';
+    g.types.forEach(t=>{ html+='<div class="vtype '+(filter.type===t?"active":"")+'" onclick="setF(\'type\',\''+t.replace(/'/g,"\\'")+'\')"><span class="dot" style="background:'+g.color+'"></span><span>'+t+'</span><span class="cnt">'+(counts[t]||0)+'</span></div>'; });
+    html+='</div>'; });
   el.innerHTML=html;
 }
 function buildCompanyUF(){
@@ -447,7 +483,6 @@ function setF(k,v){ filter[k]=filter[k]===v?"":v; refresh(); }
 document.getElementById("filterCompany").addEventListener("change",e=>{filter.company=e.target.value;refresh();});
 document.getElementById("filterUF").addEventListener("change",e=>{filter.uf=e.target.value;refresh();});
 document.getElementById("search").addEventListener("input",e=>{filter.q=e.target.value;refresh();});
-
 function buildChips(){
   const el=document.getElementById("chips"); const p=[];
   if(filter.letter) p.push(chip("Letra",filter.letter,"letter"));
@@ -461,8 +496,6 @@ function buildChips(){
 function chip(k,v,f){ return '<span class="chip"><b>'+k+':</b> '+esc(v)+' <button onclick="clearF(\''+f+'\')">&times;</button></span>'; }
 function clearF(f){ filter[f]=""; if(f==="q") document.getElementById("search").value=""; refresh(); }
 function clearAll(){ filter={letter:"",seg:"",type:"",company:"",uf:"",q:""}; document.getElementById("search").value=""; refresh(); }
-
-/* ============ APLICAR ============ */
 function apply(){
   return contacts.filter(c=>{
     if(filter.letter){ const L=(c.nome||"").trim()[0]; if(!L||L.toUpperCase()!==filter.letter) return false; }
@@ -470,9 +503,7 @@ function apply(){
     if(filter.type && c.tipo!==filter.type) return false;
     if(filter.company && c.empresa!==filter.company) return false;
     if(filter.uf && c.uf!==filter.uf) return false;
-    if(filter.q){ const q=normalize(filter.q), dq=digits(filter.q);
-      const hay=normalize([c.nome,c.empresa,c.cidade,c.email,c.obs,c.tipo,c.segmento].join(" "));
-      if(!hay.includes(q) && !(dq && digits(c.tel).includes(dq))) return false; }
+    if(filter.q){ const q=normalize(filter.q), dq=digits(filter.q); const hay=normalize([c.nome,c.empresa,c.cidade,c.email,c.obs,c.tipo,c.segmento].join(" ")); if(!hay.includes(q) && !(dq && digits(c.tel).includes(dq))) return false; }
     return true;
   }).sort((a,b)=>(a.nome||"").localeCompare(b.nome||"","pt"));
 }
@@ -492,24 +523,18 @@ function cardHtml(c){
   const vcol=TYPE_COLOR[c.tipo]||"#94a3b8", scol=SEG_COLOR[c.segmento]||"#94a3b8";
   const loc=[c.cidade,c.uf].filter(Boolean).join(" / ");
   const av=c.segmento?scol:(c.tipo?vcol:"var(--navy)");
-  let badges="";
-  if(c.segmento) badges+='<span class="badge" style="background:'+scol+'">'+esc(c.segmento)+'</span>';
+  let badges=""; if(c.segmento) badges+='<span class="badge" style="background:'+scol+'">'+esc(c.segmento)+'</span>';
   if(c.tipo) badges+='<span class="badge outline" style="color:'+vcol+';border-color:'+vcol+'">🚚 '+esc(c.tipo)+'</span>';
-  return '<div class="card"><div class="top">'+
-    '<div class="avatar" style="background:'+av+'">'+esc((initials(c.nome)||"?").toUpperCase())+'</div>'+
+  return '<div class="card"><div class="top"><div class="avatar" style="background:'+av+'">'+esc((initials(c.nome)||"?").toUpperCase())+'</div>'+
     '<div style="flex:1;min-width:0"><div class="name">'+esc(c.nome||"Sem nome")+'</div>'+(c.empresa?'<div class="company">'+esc(c.empresa)+'</div>':"")+'</div></div>'+
     (badges?'<div class="badges">'+badges+'</div>':"")+
     '<div class="rows">'+
       (c.tel?'<div class="row">'+icon(IC.phone)+'<a href="tel:'+digits(c.tel)+'">'+esc(fmtPhone(c.tel))+'</a></div>':"")+
       (c.email?'<div class="row">'+icon(IC.mail)+'<a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a></div>':"")+
       (loc?'<div class="row">'+icon(IC.pin)+'<span>'+esc(loc)+'</span></div>':"")+
-    '</div>'+
-    (c.obs?'<div class="note">'+esc(c.obs)+'</div>':"")+
-    '<div class="actions">'+
-      (c.tel?'<button class="wa" onclick="sendWA(\''+c.id+'\')">WhatsApp</button>':"")+
-      '<button onclick="openEdit(\''+c.id+'\')">Editar</button>'+
-      '<button class="del" onclick="delContact(\''+c.id+'\')">Excluir</button>'+
-    '</div></div>';
+    '</div>'+(c.obs?'<div class="note">'+esc(c.obs)+'</div>':"")+
+    '<div class="actions">'+(c.tel?'<button class="wa" onclick="sendWA(\''+c.id+'\')">WhatsApp</button>':"")+
+      '<button onclick="openEdit(\''+c.id+'\')">Editar</button><button class="del" onclick="delContact(\''+c.id+'\')">Excluir</button></div></div>';
 }
 function refresh(){ buildOpSelect(); buildAlpha(); buildSeg(); buildVtypes(); buildCompanyUF(); buildChips(); render(); }
 
@@ -523,25 +548,28 @@ function openEdit(id){
   document.getElementById("f_email").value=c.email||""; document.getElementById("f_empresa").value=c.empresa||"";
   document.getElementById("f_cidade").value=c.cidade||""; document.getElementById("f_obs").value=c.obs||"";
   fillSelect(document.getElementById("f_seg"),SEGMENTS.map(s=>s.nome),c.segmento||"","— não classificado —");
-  fillTypeSelect(document.getElementById("f_tipo"),c.tipo||"");
-  fillSelect(document.getElementById("f_uf"),UFS,c.uf||"");
+  fillTypeSelect(document.getElementById("f_tipo"),c.tipo||""); fillSelect(document.getElementById("f_uf"),UFS,c.uf||"");
   document.getElementById("editOverlay").classList.add("show");
 }
 function closeEdit(){ document.getElementById("editOverlay").classList.remove("show"); editingId=null; }
 function saveContact(){
   const nome=document.getElementById("f_nome").value.trim(), tel=document.getElementById("f_tel").value.trim();
-  if(!nome){ toast("Informe o nome"); return; } if(!tel){ toast("Informe o telefone"); return; }
+  if(!nome){ toast("Informe o nome","err"); return; } if(!tel){ toast("Informe o telefone","err"); return; }
   const d={nome,tel,email:document.getElementById("f_email").value.trim(),empresa:document.getElementById("f_empresa").value.trim(),segmento:document.getElementById("f_seg").value,tipo:document.getElementById("f_tipo").value,cidade:document.getElementById("f_cidade").value.trim(),uf:document.getElementById("f_uf").value,obs:document.getElementById("f_obs").value.trim()};
-  if(editingId){ Object.assign(contacts.find(x=>x.id===editingId),d); toast("Contato atualizado",true); }
-  else { contacts.push(Object.assign({id:uid()},d)); toast("Contato adicionado",true); }
-  saveC(); closeEdit(); refresh();
+  let obj;
+  if(editingId){ obj=Object.assign(contacts.find(x=>x.id===editingId),d); }
+  else { obj=Object.assign({id:uid()},d); contacts.push(obj); }
+  persistLocal(); closeEdit(); refresh(); toast("Contato salvo",true);
+  remoteUpsert("contacts",obj);
 }
-function delContact(id){ const c=contacts.find(x=>x.id===id); if(!confirm('Excluir "'+((c&&c.nome)||"contato")+'"?')) return; contacts=contacts.filter(x=>x.id!==id); saveC(); refresh(); toast("Contato excluído",true); }
+function delContact(id){
+  const c=contacts.find(x=>x.id===id); if(!confirm('Excluir "'+((c&&c.nome)||"contato")+'"?')) return;
+  contacts=contacts.filter(x=>x.id!==id); persistLocal(); refresh(); toast("Contato excluído",true);
+  remoteDelete("contacts",id);
+}
 
 /* ============ WHATSAPP ============ */
-function applyTemplate(text,c){
-  return (text||"").replace(/{nome}/gi,firstName(c.nome)).replace(/{empresa}/gi,c.empresa||"").replace(/{veiculo}/gi,c.tipo||"").replace(/{cidade}/gi,c.cidade||"").replace(/{uf}/gi,c.uf||"").replace(/{operador}/gi,opName(activeOp));
-}
+function applyTemplate(text,c){ return (text||"").replace(/{nome}/gi,firstName(c.nome)).replace(/{empresa}/gi,c.empresa||"").replace(/{veiculo}/gi,c.tipo||"").replace(/{cidade}/gi,c.cidade||"").replace(/{uf}/gi,c.uf||"").replace(/{operador}/gi,opName(activeOp)); }
 function sendWA(id){
   const c=contacts.find(x=>x.id===id); if(!c) return;
   const msgs=messages.filter(m=>m.operadorId===activeOp);
@@ -549,64 +577,43 @@ function sendWA(id){
   msgs.sort((a,b)=>{ const am=(a.veiculo&&a.veiculo===c.tipo)?0:1, bm=(b.veiculo&&b.veiculo===c.tipo)?0:1; return am-bm; });
   document.getElementById("waTitle").textContent="Enviar p/ "+firstName(c.nome);
   let h='<div style="font-size:12px;color:var(--muted);margin-bottom:12px">Operador: <b style="color:var(--navy)">'+esc(opName(activeOp))+'</b> &middot; escolha a mensagem:</div>';
-  h+=msgs.map(m=>{
-    const oc=OPERACAO_COLOR[m.operacao]||"#6b7688";
-    const match=(m.veiculo&&m.veiculo===c.tipo)?'<span class="match">✓ '+esc(c.tipo)+'</span>':"";
-    return '<div class="wa-msg" onclick="fireWA(\''+c.id+'\',\''+m.id+'\')"><div class="wh"><span class="wt">'+esc(m.titulo)+'</span>'+match+'<span class="tag" style="background:'+oc+';font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:20px;color:#fff">'+esc(m.operacao)+'</span></div><div class="wp">'+esc(applyTemplate(m.texto,c))+'</div></div>';
-  }).join("");
+  h+=msgs.map(m=>{ const oc=OPERACAO_COLOR[m.operacao]||"#6b7688"; const match=(m.veiculo&&m.veiculo===c.tipo)?'<span class="match">✓ '+esc(c.tipo)+'</span>':"";
+    return '<div class="wa-msg" onclick="fireWA(\''+c.id+'\',\''+m.id+'\')"><div class="wh"><span class="wt">'+esc(m.titulo)+'</span>'+match+'<span class="tag" style="background:'+oc+';font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:20px;color:#fff">'+esc(m.operacao)+'</span></div><div class="wp">'+esc(applyTemplate(m.texto,c))+'</div></div>'; }).join("");
   h+='<div class="wa-msg" style="border-style:dashed;text-align:center" onclick="fireWA(\''+c.id+'\',\'\')"><span style="color:var(--muted);font-weight:600">Abrir sem mensagem →</span></div>';
-  document.getElementById("waBody").innerHTML=h;
-  document.getElementById("waOverlay").classList.add("show");
+  document.getElementById("waBody").innerHTML=h; document.getElementById("waOverlay").classList.add("show");
 }
-function fireWA(cid,mid){
-  const c=contacts.find(x=>x.id===cid); const num=waNumber(c.tel);
-  let url="https://wa.me/"+num;
-  if(mid){ const m=messages.find(x=>x.id===mid); if(m) url+="?text="+encodeURIComponent(applyTemplate(m.texto,c)); }
-  window.open(url,"_blank"); closeWA();
-}
+function fireWA(cid,mid){ const c=contacts.find(x=>x.id===cid); let url="https://wa.me/"+waNumber(c.tel); if(mid){ const m=messages.find(x=>x.id===mid); if(m) url+="?text="+encodeURIComponent(applyTemplate(m.texto,c)); } window.open(url,"_blank"); closeWA(); }
 function closeWA(){ document.getElementById("waOverlay").classList.remove("show"); }
 
-/* ============ SETTINGS: OPERADORES ============ */
-function openSettings(){ renderOpManage(); renderMsgs(); document.getElementById("settingsOverlay").classList.add("show"); }
+/* ============ CONFIGURAÇÕES ============ */
+function openSettings(){ openSettingsCloudFields(); renderOpManage(); renderMsgs(); document.getElementById("settingsOverlay").classList.add("show"); }
 function closeSettings(){ document.getElementById("settingsOverlay").classList.remove("show"); refresh(); }
 function renderOpManage(){
   const el=document.getElementById("opManageList");
-  el.innerHTML=operators.map(o=>{
-    const mc=messages.filter(m=>m.operadorId===o.id).length;
+  el.innerHTML=operators.map(o=>{ const mc=messages.filter(m=>m.operadorId===o.id).length;
     return '<div class="op-item '+(o.id===activeOp?"act":"")+'"><div class="av">'+esc((initials(o.nome)||"?").toUpperCase())+'</div><div class="nm">'+esc(o.nome)+' <span style="font-weight:400;color:var(--muted);font-size:12px">('+mc+' msg)</span></div>'+
       (o.id===activeOp?'<span style="font-size:11px;color:var(--orange);font-weight:700">ATIVO</span>':'<button class="mini" onclick="setActiveOp(\''+o.id+'\')">Tornar ativo</button>')+
-      '<button class="mini" onclick="renameOp(\''+o.id+'\')">Renomear</button>'+
-      '<button class="mini dl" onclick="delOp(\''+o.id+'\')">Excluir</button></div>';
-  }).join("");
+      '<button class="mini" onclick="renameOp(\''+o.id+'\')">Renomear</button><button class="mini dl" onclick="delOp(\''+o.id+'\')">Excluir</button></div>'; }).join("");
   document.getElementById("msgOpName").textContent=opName(activeOp);
 }
-function addOperator(){ const n=document.getElementById("newOpName").value.trim(); if(!n){ toast("Informe o nome do operador"); return; } const id=uid(); operators.push({id,nome:n}); saveOps(); document.getElementById("newOpName").value=""; setActiveOp(id); toast("Operador adicionado",true); }
+function addOperator(){ const n=document.getElementById("newOpName").value.trim(); if(!n){ toast("Informe o nome do operador","err"); return; } const obj={id:uid(),nome:n}; operators.push(obj); persistLocal(); document.getElementById("newOpName").value=""; setActiveOp(obj.id); toast("Operador adicionado",true); remoteUpsert("operators",obj); }
 function setActiveOp(id){ activeOp=id; localStorage.setItem(K_ACTIVE,activeOp); renderOpManage(); renderMsgs(); buildOpSelect(); }
-function renameOp(id){ const o=operators.find(x=>x.id===id); const n=prompt("Novo nome do operador:",o.nome); if(n&&n.trim()){ o.nome=n.trim(); saveOps(); renderOpManage(); renderMsgs(); buildOpSelect(); } }
-function delOp(id){
-  if(operators.length<=1){ toast("É preciso ter ao menos um operador"); return; }
-  const o=operators.find(x=>x.id===id); if(!confirm('Excluir operador "'+o.nome+'" e suas mensagens?')) return;
-  operators=operators.filter(x=>x.id!==id); messages=messages.filter(m=>m.operadorId!==id); saveOps(); saveMsgs();
+function renameOp(id){ const o=operators.find(x=>x.id===id); const n=prompt("Novo nome do operador:",o.nome); if(n&&n.trim()){ o.nome=n.trim(); persistLocal(); renderOpManage(); renderMsgs(); buildOpSelect(); remoteUpsert("operators",o); } }
+function delOp(id){ if(operators.length<=1){ toast("É preciso ter ao menos um operador","err"); return; } const o=operators.find(x=>x.id===id); if(!confirm('Excluir operador "'+o.nome+'" e suas mensagens?')) return;
+  operators=operators.filter(x=>x.id!==id); messages=messages.filter(m=>m.operadorId!==id); persistLocal();
   if(activeOp===id) setActiveOp(operators[0].id); else { renderOpManage(); renderMsgs(); }
-  toast("Operador excluído",true);
+  toast("Operador excluído",true); remoteDelete("operators",id);
 }
-
-/* ============ SETTINGS: MENSAGENS ============ */
 function renderMsgs(){
-  const el=document.getElementById("msgList");
-  const msgs=messages.filter(m=>m.operadorId===activeOp);
+  const el=document.getElementById("msgList"); const msgs=messages.filter(m=>m.operadorId===activeOp);
   if(!msgs.length){ el.innerHTML='<div style="font-size:13px;color:var(--muted);padding:8px 0">Nenhuma mensagem para este operador. Crie a primeira abaixo.</div>'; return; }
-  el.innerHTML=msgs.map(m=>{
-    const oc=OPERACAO_COLOR[m.operacao]||"#6b7688";
-    const vt=m.veiculo?'<span class="tag" style="background:'+(TYPE_COLOR[m.veiculo]||"#94a3b8")+'">🚚 '+esc(m.veiculo)+'</span>':"";
-    return '<div class="msg-card"><div class="mh"><span class="mt">'+esc(m.titulo)+'</span><span class="tags"><span class="tag" style="background:'+oc+'">'+esc(m.operacao)+'</span>'+vt+'</span></div><div class="tx">'+esc(m.texto)+'</div><div class="mact"><button onclick="openMsgForm(\''+m.id+'\')">Editar</button><button class="dl" onclick="delMsg(\''+m.id+'\')">Excluir</button></div></div>';
-  }).join("");
+  el.innerHTML=msgs.map(m=>{ const oc=OPERACAO_COLOR[m.operacao]||"#6b7688"; const vt=m.veiculo?'<span class="tag" style="background:'+(TYPE_COLOR[m.veiculo]||"#94a3b8")+'">🚚 '+esc(m.veiculo)+'</span>':"";
+    return '<div class="msg-card"><div class="mh"><span class="mt">'+esc(m.titulo)+'</span><span class="tags"><span class="tag" style="background:'+oc+'">'+esc(m.operacao)+'</span>'+vt+'</span></div><div class="tx">'+esc(m.texto)+'</div><div class="mact"><button onclick="openMsgForm(\''+m.id+'\')">Editar</button><button class="dl" onclick="delMsg(\''+m.id+'\')">Excluir</button></div></div>'; }).join("");
 }
 function openMsgForm(id){
   editingMsgId=id; const m=id?messages.find(x=>x.id===id):{};
   document.getElementById("msgFormTitle").textContent=id?"Editar mensagem":"Nova mensagem — "+opName(activeOp);
-  document.getElementById("m_titulo").value=m.titulo||"";
-  document.getElementById("m_texto").value=m.texto||"";
+  document.getElementById("m_titulo").value=m.titulo||""; document.getElementById("m_texto").value=m.texto||"";
   fillSelect(document.getElementById("m_operacao"),OPERACOES,m.operacao||"Cotação de frete","");
   fillTypeSelect(document.getElementById("m_veiculo"),m.veiculo||"");
   document.getElementById("msgFormOverlay").classList.add("show");
@@ -615,13 +622,12 @@ function closeMsgForm(){ document.getElementById("msgFormOverlay").classList.rem
 function insPH(ph){ const t=document.getElementById("m_texto"); const s=t.selectionStart||t.value.length; t.value=t.value.slice(0,s)+ph+t.value.slice(t.selectionEnd||s); t.focus(); t.selectionStart=t.selectionEnd=s+ph.length; }
 function saveMsg(){
   const titulo=document.getElementById("m_titulo").value.trim(), texto=document.getElementById("m_texto").value.trim();
-  if(!titulo){ toast("Informe o título"); return; } if(!texto){ toast("Escreva a mensagem"); return; }
+  if(!titulo){ toast("Informe o título","err"); return; } if(!texto){ toast("Escreva a mensagem","err"); return; }
   const d={titulo,texto,operacao:document.getElementById("m_operacao").value,veiculo:document.getElementById("m_veiculo").value,operadorId:activeOp};
-  if(editingMsgId){ Object.assign(messages.find(x=>x.id===editingMsgId),d); toast("Mensagem atualizada",true); }
-  else { messages.push(Object.assign({id:uid()},d)); toast("Mensagem salva",true); }
-  saveMsgs(); closeMsgForm(); renderMsgs(); renderOpManage();
+  let obj; if(editingMsgId){ obj=Object.assign(messages.find(x=>x.id===editingMsgId),d); } else { obj=Object.assign({id:uid()},d); messages.push(obj); }
+  persistLocal(); closeMsgForm(); renderMsgs(); renderOpManage(); toast("Mensagem salva",true); remoteUpsert("messages",obj);
 }
-function delMsg(id){ if(!confirm("Excluir esta mensagem?")) return; messages=messages.filter(x=>x.id!==id); saveMsgs(); renderMsgs(); renderOpManage(); toast("Mensagem excluída",true); }
+function delMsg(id){ if(!confirm("Excluir esta mensagem?")) return; messages=messages.filter(x=>x.id!==id); persistLocal(); renderMsgs(); renderOpManage(); toast("Mensagem excluída",true); remoteDelete("messages",id); }
 
 /* ============ IMPORTAÇÃO ============ */
 function openImport(){ document.getElementById("importOverlay").classList.add("show"); document.getElementById("fileInput").value=""; }
@@ -632,37 +638,23 @@ dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("drag");}
 dz.addEventListener("dragleave",()=>dz.classList.remove("drag"));
 dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("drag");handleFiles(e.dataTransfer.files);});
 fileInput.addEventListener("change",e=>handleFiles(e.target.files));
-async function handleFiles(files){
-  let all=[];
-  for(const f of files){ const text=await f.text(); const nm=f.name.toLowerCase();
-    all=all.concat((nm.endsWith(".vcf")||/BEGIN:VCARD/i.test(text))?parseVCF(text):parseCSV(text)); }
-  if(!all.length){ toast("Nenhum contato encontrado no arquivo"); return; }
-  showPreview(all);
-}
+async function handleFiles(files){ let all=[]; for(const f of files){ const text=await f.text(); const nm=f.name.toLowerCase(); all=all.concat((nm.endsWith(".vcf")||/BEGIN:VCARD/i.test(text))?parseVCF(text):parseCSV(text)); } if(!all.length){ toast("Nenhum contato encontrado no arquivo","err"); return; } showPreview(all); }
 function parseVCF(text){
   const cards=text.split(/BEGIN:VCARD/i).slice(1), out=[];
-  cards.forEach(block=>{
-    const raw=block.split(/\r?\n/), lines=[];
-    raw.forEach(l=>{ if(/^[ \t]/.test(l)&&lines.length) lines[lines.length-1]+=l.replace(/^[ \t]/,""); else lines.push(l); });
+  cards.forEach(block=>{ const raw=block.split(/\r?\n/), lines=[]; raw.forEach(l=>{ if(/^[ \t]/.test(l)&&lines.length) lines[lines.length-1]+=l.replace(/^[ \t]/,""); else lines.push(l); });
     let fn="",tel="",email="",org="",city="",uf="",note="";
-    lines.forEach(line=>{ const idx=line.indexOf(":"); if(idx<0) return;
-      let key=line.slice(0,idx).toUpperCase(), val=line.slice(idx+1); const base=key.split(";")[0];
-      if(/ENCODING=QUOTED-PRINTABLE/i.test(key)) val=decodeQP(val);
-      val=val.replace(/\\n/g,", ").replace(/\\,/g,",").replace(/\\;/g,";").trim();
+    lines.forEach(line=>{ const idx=line.indexOf(":"); if(idx<0) return; let key=line.slice(0,idx).toUpperCase(), val=line.slice(idx+1); const base=key.split(";")[0];
+      if(/ENCODING=QUOTED-PRINTABLE/i.test(key)) val=decodeQP(val); val=val.replace(/\\n/g,", ").replace(/\\,/g,",").replace(/\\;/g,";").trim();
       if(base==="FN") fn=val; else if(base==="N"&&!fn){ const p=val.split(";"); fn=[p[1],p[0]].filter(Boolean).join(" ").trim(); }
-      else if(base==="TEL"&&!tel) tel=val; else if(base==="EMAIL"&&!email) email=val;
-      else if(base==="ORG"&&!org) org=val.split(";")[0];
-      else if(base==="ADR"&&!city){ const p=val.split(";"); city=p[3]||""; uf=(p[4]||"").toUpperCase().slice(0,2); }
-      else if(base==="NOTE") note=val; });
+      else if(base==="TEL"&&!tel) tel=val; else if(base==="EMAIL"&&!email) email=val; else if(base==="ORG"&&!org) org=val.split(";")[0];
+      else if(base==="ADR"&&!city){ const p=val.split(";"); city=p[3]||""; uf=(p[4]||"").toUpperCase().slice(0,2); } else if(base==="NOTE") note=val; });
     if(!fn&&!tel) return;
-    out.push({nome:fn,tel,email,empresa:org,cidade:city,uf:UFS.indexOf(uf)>=0?uf:"",obs:note,tipo:guessType(org+" "+note),segmento:guessSegment(fn+" "+org+" "+note+" "+email)});
-  });
+    out.push({nome:fn,tel,email,empresa:org,cidade:city,uf:UFS.indexOf(uf)>=0?uf:"",obs:note,tipo:guessType(org+" "+note),segmento:guessSegment(fn+" "+org+" "+note+" "+email)}); });
   return out;
 }
 function decodeQP(s){ try{ const b=[]; s=s.replace(/=\r?\n/g,""); for(let i=0;i<s.length;i++){ if(s[i]==="="){ b.push(parseInt(s.substr(i+1,2),16)); i+=2; } else b.push(s.charCodeAt(i)); } return new TextDecoder("utf-8").decode(new Uint8Array(b)); }catch(e){ return s; } }
 function parseCSV(text){
-  const rows=csvRows(text); if(rows.length<2) return [];
-  const headers=rows[0].map(h=>normalize(h));
+  const rows=csvRows(text); if(rows.length<2) return []; const headers=rows[0].map(h=>normalize(h));
   function fk(){ const ks=[].slice.call(arguments); for(const k of ks){ const i=headers.findIndex(h=>h.indexOf(k)>=0); if(i>=0) return i; } return -1; }
   const iFirst=fk("first name","given name"), iLast=fk("last name","family name"), iName=fk("display name","name","nome","contact");
   const iPhone=fk("phone 1 - value","mobile","celular","phone","telefone","tel"), iEmail=fk("e-mail 1 - value","email","e-mail","mail");
@@ -676,18 +668,15 @@ function parseCSV(text){
     const org=iOrg>=0?(row[iOrg]||"").trim():"", city=iCity>=0?(row[iCity]||"").trim():"";
     let uf=iState>=0?(row[iState]||"").trim().toUpperCase().slice(0,2):""; const note=iNote>=0?(row[iNote]||"").trim():"";
     if(!nome&&!tel) continue;
-    out.push({nome,tel,email,empresa:org,cidade:city,uf:UFS.indexOf(uf)>=0?uf:"",obs:note,tipo:guessType(org+" "+note),segmento:guessSegment(nome+" "+org+" "+note+" "+email)});
-  }
+    out.push({nome,tel,email,empresa:org,cidade:city,uf:UFS.indexOf(uf)>=0?uf:"",obs:note,tipo:guessType(org+" "+note),segmento:guessSegment(nome+" "+org+" "+note+" "+email)}); }
   return out;
 }
 function csvRows(text){
-  const rows=[]; let row=[],cur="",q=false; const fl=text.split("\n")[0];
-  const sep=((fl.match(/;/g)||[]).length>(fl.match(/,/g)||[]).length)?";":",";
+  const rows=[]; let row=[],cur="",q=false; const fl=text.split("\n")[0]; const sep=((fl.match(/;/g)||[]).length>(fl.match(/,/g)||[]).length)?";":",";
   for(let i=0;i<text.length;i++){ const ch=text[i];
     if(q){ if(ch==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=ch; }
     else{ if(ch==='"') q=true; else if(ch===sep){ row.push(cur);cur=""; } else if(ch==="\n"){ row.push(cur);rows.push(row);row=[];cur=""; } else if(ch!=="\r") cur+=ch; } }
-  if(cur!==""||row.length){ row.push(cur); rows.push(row); }
-  return rows;
+  if(cur!==""||row.length){ row.push(cur); rows.push(row); } return rows;
 }
 let pending=[];
 function showPreview(list){
@@ -701,35 +690,35 @@ function showPreview(list){
     (list.length>60?'<p style="font-size:11px;color:var(--muted);margin-top:6px">Mostrando 60 de '+list.length+'.</p>':"")+
     '<div class="m-foot" style="padding:16px 0 0"><button class="btn btn-ghost" onclick="closeImport();openImport()">Voltar</button><button class="btn btn-primary" onclick="confirmImport()">Importar '+list.length+' contato(s)</button></div>';
 }
-function confirmImport(){
-  const skipEl=document.getElementById("skipDup"), skip=skipEl?skipEl.checked:false; let added=0;
-  pending.forEach(c=>{ if(skip&&digits(c.tel)&&contacts.some(e=>digits(e.tel)===digits(c.tel))) return;
-    contacts.push({id:uid(),nome:c.nome||"Sem nome",tel:c.tel||"",email:c.email||"",empresa:c.empresa||"",segmento:c.segmento||"",tipo:c.tipo||"",cidade:c.cidade||"",uf:c.uf||"",obs:c.obs||""}); added++; });
-  saveC(); closeImport(); refresh(); toast(added+" contato(s) importado(s)",true);
+async function confirmImport(){
+  const skipEl=document.getElementById("skipDup"), skip=skipEl?skipEl.checked:false;
+  const novos=[];
+  pending.forEach(c=>{ if(skip&&digits(c.tel)&&contacts.some(e=>digits(e.tel)===digits(c.tel))) return; novos.push({id:uid(),nome:c.nome||"Sem nome",tel:c.tel||"",email:c.email||"",empresa:c.empresa||"",segmento:c.segmento||"",tipo:c.tipo||"",cidade:c.cidade||"",uf:c.uf||"",obs:c.obs||""}); });
+  contacts=contacts.concat(novos); persistLocal(); closeImport(); refresh(); toast(novos.length+" contato(s) importado(s)",true);
+  if(CLOUD && novos.length){ setCloud("loading"); try{ await remoteBulk("contacts",novos); refresh(); }catch(e){ setCloud("err"); toast("Importado localmente; falha ao enviar à base","err"); } }
 }
 
 /* ============ EXPORTAR ============ */
-function exportCSV(){
-  if(!contacts.length){ toast("Nada para exportar"); return; }
-  const head=["Nome","Telefone","Email","Empresa","Segmento","TipoVeiculo","Cidade","UF","Observacoes"];
-  const rows=contacts.map(c=>[c.nome,c.tel,c.email,c.empresa,c.segmento,c.tipo,c.cidade,c.uf,c.obs].map(v=>'"'+(v||"").replace(/"/g,'""')+'"').join(","));
-  download("agenda-conjunta-portoex.csv","﻿"+head.join(",")+"\n"+rows.join("\n"),"text/csv");
-}
-function exportVCF(){
-  if(!contacts.length){ toast("Nada para exportar"); return; }
-  const v=contacts.map(c=>"BEGIN:VCARD\nVERSION:3.0\nFN:"+(c.nome||"")+"\nTEL;TYPE=CELL:"+(c.tel||"")+"\n"+(c.email?"EMAIL:"+c.email+"\n":"")+(c.empresa?"ORG:"+c.empresa+"\n":"")+((c.cidade||c.uf)?"ADR:;;;"+(c.cidade||"")+";"+(c.uf||"")+";;\n":"")+"NOTE:"+[c.segmento,c.tipo,c.obs].filter(Boolean).join(" - ")+"\nEND:VCARD").join("\n");
-  download("agenda-conjunta-portoex.vcf",v,"text/vcard");
-}
+function exportCSV(){ if(!contacts.length){ toast("Nada para exportar","err"); return; } const head=["Nome","Telefone","Email","Empresa","Segmento","TipoVeiculo","Cidade","UF","Observacoes"]; const rows=contacts.map(c=>[c.nome,c.tel,c.email,c.empresa,c.segmento,c.tipo,c.cidade,c.uf,c.obs].map(v=>'"'+(v||"").replace(/"/g,'""')+'"').join(",")); download("agenda-conjunta-portoex.csv","﻿"+head.join(",")+"\n"+rows.join("\n"),"text/csv"); }
+function exportVCF(){ if(!contacts.length){ toast("Nada para exportar","err"); return; } const v=contacts.map(c=>"BEGIN:VCARD\nVERSION:3.0\nFN:"+(c.nome||"")+"\nTEL;TYPE=CELL:"+(c.tel||"")+"\n"+(c.email?"EMAIL:"+c.email+"\n":"")+(c.empresa?"ORG:"+c.empresa+"\n":"")+((c.cidade||c.uf)?"ADR:;;;"+(c.cidade||"")+";"+(c.uf||"")+";;\n":"")+"NOTE:"+[c.segmento,c.tipo,c.obs].filter(Boolean).join(" - ")+"\nEND:VCARD").join("\n"); download("agenda-conjunta-portoex.vcf",v,"text/vcard"); }
 function download(name,content,type){ const b=new Blob([content],{type}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; a.click(); URL.revokeObjectURL(a.href); toast("Arquivo exportado",true); }
 
 /* ============ TOAST ============ */
 let toastT;
-function toast(msg,ok){ const t=document.getElementById("toast"); t.textContent=msg; t.className="toast show"+(ok?" ok":""); clearTimeout(toastT); toastT=setTimeout(()=>t.className="toast",2600); }
+function toast(msg,kind){ const t=document.getElementById("toast"); t.textContent=msg; t.className="toast show"+(kind===true?" ok":kind==="err"?" err":""); clearTimeout(toastT); toastT=setTimeout(()=>t.className="toast",2800); }
 
 /* ============ INIT ============ */
 ["editOverlay","importOverlay","settingsOverlay","msgFormOverlay","waOverlay"].forEach(idv=>{ document.getElementById(idv).addEventListener("click",e=>{ if(e.target.id===idv){ e.target.classList.remove("show"); if(idv==="settingsOverlay") refresh(); } }); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelectorAll(".overlay.show").forEach(o=>o.classList.remove("show")); });
-ensureSeed(); refresh();
+async function boot(){
+  if(CLOUD){ setCloud("loading");
+    try{ const d=await cloudLoad(); applyData(d); setCloud("on"); }
+    catch(e){ setCloud("err"); toast("Sem conexão com a base — usando dados locais","err"); ensureLocalSeed(); }
+  } else { ensureLocalSeed(); setCloud("off"); }
+  refresh();
+  if(CLOUD){ setInterval(()=>{ if(!document.querySelector(".overlay.show")) syncPull(false); }, 25000); window.addEventListener("focus",()=>syncPull(false)); }
+}
+boot();
 </script>
 </body>
 </html>

@@ -176,6 +176,7 @@
   table.sheet input:hover,table.sheet select:hover{background:#fff;border-color:var(--line)}
   table.sheet td.cnome input{font-weight:700;color:var(--navy)}
   table.sheet td.cnum input{text-align:right}
+  table.sheet td.cdel{text-align:center;padding:1px 3px}
   .sheet-del{background:#f0f3f9;border:none;border-radius:6px;color:#e5484d;font-weight:700;width:28px;height:28px;cursor:pointer;font-size:15px}
   .sheet-del:hover{background:#e5484d;color:#fff}
   .sheet-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
@@ -889,7 +890,7 @@ function sheetFilteredList(){
   }).sort((a,b)=>(a.nome||"").localeCompare(b.nome||"","pt"));
 }
 function sheetRow(c){
-  return '<tr data-id="'+c.id+'">'+SHEET_COLS.map(col=>{
+  return '<tr data-id="'+c.id+'"><td class="cdel"><button class="sheet-del" title="Excluir contato" onclick="delRowSheet(\''+c.id+'\')">&times;</button></td>'+SHEET_COLS.map(col=>{
     const v=c[col.key]==null?"":c[col.key]; let cell;
     if(col.type==="seg") cell='<select data-f="segmento">'+segOptionsHtml(v)+'</select>';
     else if(col.type==="tipo") cell='<select data-f="tipo">'+tipoOptionsHtml(v)+'</select>';
@@ -898,12 +899,12 @@ function sheetRow(c){
     else cell='<input data-f="'+col.key+'" type="text" value="'+esc(v)+'">';
     const cls=col.type==="num"?"cnum":(col.key==="nome"?"cnome":"");
     return '<td class="'+cls+'">'+cell+'</td>';
-  }).join("")+'<td><button class="sheet-del" title="Excluir contato" onclick="delRowSheet(\''+c.id+'\')">&times;</button></td></tr>';
+  }).join("")+'</tr>';
 }
 function renderSheet(){
   const list=sheetFilteredList();
   document.getElementById("sheetCount").textContent=list.length+" de "+contacts.length+" contato(s)";
-  const th='<thead><tr>'+SHEET_COLS.map(col=>'<th style="min-width:'+colW(col)+'">'+esc(col.label)+'</th>').join("")+'<th style="min-width:44px"></th></tr></thead>';
+  const th='<thead><tr><th style="min-width:44px"></th>'+SHEET_COLS.map(col=>'<th style="min-width:'+colW(col)+'">'+esc(col.label)+'</th>').join("")+'</tr></thead>';
   const tb='<tbody>'+(list.length?list.map(sheetRow).join(""):'<tr><td colspan="'+(SHEET_COLS.length+1)+'" style="padding:24px;text-align:center;color:var(--muted)">Nenhum contato para os filtros atuais.</td></tr>')+'</tbody>';
   document.getElementById("sheetTable").innerHTML=th+tb;
 }
